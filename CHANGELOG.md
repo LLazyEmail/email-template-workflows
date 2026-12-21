@@ -2,6 +2,12 @@
 
 All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 
+## [3.1.1] - 2026-12-21
+
+### Added
+
+- Add a report-only CI check that the README Table of Contents matches the ## / ### headings.
+
 ## [3.1.0] - 2026-11-03
 
 ### Removed
@@ -130,6 +136,7 @@ All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 ### Removed
 - `example-workflow.yml` at the repository root. It posted its own comment on top of the built-in one. Use `examples/` instead.
 
+[3.1.1]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/LLazyEmail/email-template-workflows/compare/v2.7.1...v3.0.0
 [2.7.1]: https://github.com/LLazyEmail/email-template-workflows/compare/v2.7.0...v2.7.1
