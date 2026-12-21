@@ -103,25 +103,26 @@ Step 4 of the [playbook](docs/agent-playbook.md#step-4-verify) is the checklist:
 - Do not add a build step or compiled code. The Action is composite YAML plus shell scripts and one `github-script` file.
 - Keep the comment markers stable: the hidden `<!-- email-template-workflows -->` marker (keyed runs use `<!-- email-template-workflows:KEY -->`), `### Rendered emails`, and the legacy headings. The update-in-place behavior depends on them.
 
+## Changelog entries (`.changelog/`) — mandatory
 
+**Every PR must include a `.changelog/` fragment** (or be labelled `skip-changelog` / `no-changelog`). The Changelog entries CI check fails otherwise.
 
-## Changelog entries (`.changelog/`)
-
-Do **not** edit `CHANGELOG.md` by hand for user-facing changes. Add one flat
-file under [`.changelog/`](.changelog/) instead (see [`.changelog/README.md`](.changelog/README.md)):
+Do **not** edit `CHANGELOG.md` by hand. Add one flat file under [`.changelog/`](.changelog/) instead (see [`.changelog/README.md`](.changelog/README.md)):
 
 ```markdown
-semver: minor
+semver: patch
 type: Added
-Short user-facing summary.
+Short summary of the change (user-facing or CI/docs).
 ```
 
 - `semver:` is required (`major` | `minor` | `patch`).
 - `type:` is optional (`Added` | `Changed` | `Deprecated` | `Removed` | `Fixed` | `Security`).
 - Filename is a unique slug only (avoids merge conflicts on `CHANGELOG.md`).
-- CI validates entries on every PR (`scripts/changelog-check.sh` + `dottics/actions-changelog` validate mode). Use label `skip-changelog` / `no-changelog` to waive.
+- For pure chore / docs-only / internal CI that should not affect the next release version, still add the fragment (prefer `semver: patch`) or apply the skip label.
+- CI validates entries on every PR (`scripts/changelog-check.sh` + `dottics/actions-changelog` validate mode).
 - After merge, **Changelog release PR** folds waiting entries into `CHANGELOG.md` and opens `chore(release): vX.Y.Z`. Merge that, then publish a GitHub Release; `release.yml` moves the floating major tag. Existing hand-edited history in `CHANGELOG.md` is preserved.
 - Contributor notes: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Strict agent checklist: [`docs/ai-agent-rules.md`](docs/ai-agent-rules.md) section 6b.
 
 ## Reference
 
@@ -145,4 +146,3 @@ A non-zero build, validation or command exits with an `::error::` annotation. Th
 - Unit tests CI on Node 22 and 24 across ubuntu/macOS/windows.
 - Docs: extend or annotate; do not delete existing docs content.
 - Consumer Action bumps use each repo’s Renovate/Dependabot — see `docs/keeping-consumers-up-to-date.md`. Do not add `CASCADE_TOKEN` for this Action.
-

@@ -52,6 +52,20 @@ When `action.yml` changes:
 - Add a `.changelog/` entry (do not hand-edit `CHANGELOG.md`).
 - `python3 tests/check-action.py` must pass.
 
+## 6b. Changelog entry is mandatory
+
+**Every PR must include a `.changelog/` fragment** (or be labelled `skip-changelog` / `no-changelog`).
+
+- File name: unique slug, e.g. `.changelog/ci-readme-toc-check.md`.
+- Required header: `semver: major|minor|patch`.
+- Optional: `type: Added|Changed|Deprecated|Removed|Fixed|Security`.
+- Body: one short user-facing (or CI/docs) summary.
+- Do **not** edit `CHANGELOG.md` by hand.
+- CI (`Changelog entries` workflow) fails without an entry unless the skip label is present.
+- For pure chore / docs-only / internal CI changes that should not bump the version, still add the fragment (use `semver: patch`) or apply the skip label.
+
+See [`.changelog/README.md`](../.changelog/README.md) and [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
 ## 7. CI must be green before review
 
 Do not request review while any required check is red.
@@ -63,6 +77,7 @@ Required checks:
 - `bash tests/detect-package-manager.test.sh`
 - `node tests/pr-comment.test.js`
 - `bash tests/changelog-entries.test.sh`
+- Changelog entries (dottics/actions-changelog validate)
 - yamllint, shellcheck, actionlint (via CI)
 
 If a test fails, fix the code or the test in the same branch before asking for review.
@@ -95,6 +110,6 @@ The Action stays composite YAML + shell + one `github-script` file. Do not add a
 - [ ] One concern, draft PR.
 - [ ] Test added or updated.
 - [ ] README table updated if inputs/outputs changed.
-- [ ] `.changelog/` entry added for user-facing changes.
+- [ ] `.changelog/` entry added (or `skip-changelog` / `no-changelog` label applied).
 - [ ] `python3 tests/check-action.py` and the relevant unit tests pass locally.
 - [ ] CI green before requesting review.
