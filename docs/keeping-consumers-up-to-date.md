@@ -24,13 +24,14 @@ updating a central workflow or granting a PAT wider access.
 
 ## Current LLazyEmail consumers
 
-These repositories call the Action today (all on Renovate; pins use `@v3`):
+These repositories call the Action today (all on Renovate; all use v3, some through
+floating `@v3` and some pinned to the `v3.1.1` commit):
 
 | Repository | Workflow | Pin |
 | --- | --- | --- |
-| [`LLazyEmail/render-template`](https://github.com/LLazyEmail/render-template) | `.github/workflows/sandbox.yml` | `@v3` |
-| [`LLazyEmail/generate-template`](https://github.com/LLazyEmail/generate-template) | `.github/workflows/sandbox.yml` | `@v3` |
-| [`LLazyEmail/template-runtime-display`](https://github.com/LLazyEmail/template-runtime-display) | `.github/workflows/generate.yml` | `@v3` |
+| [`LLazyEmail/render-template`](https://github.com/LLazyEmail/render-template) | `.github/workflows/sandbox.yml` | `@8d28a6748a1f899ca27ce82549e3286100960427 # v3.1.1` |
+| [`LLazyEmail/generate-template`](https://github.com/LLazyEmail/generate-template) | `.github/workflows/sandbox.yml` | `@8d28a6748a1f899ca27ce82549e3286100960427 # v3.1.1` |
+| [`LLazyEmail/template-runtime-display`](https://github.com/LLazyEmail/template-runtime-display) | `.github/workflows/generate.yml` | `@8d28a6748a1f899ca27ce82549e3286100960427 # v3.1.1` |
 | [`LLazyEmail/postmark-transactional-template-simple`](https://github.com/LLazyEmail/postmark-transactional-template-simple) | `.github/workflows/generate-templates.yml` | `@v3` |
 | [`LLazyEmail/_playing_with_lit`](https://github.com/LLazyEmail/_playing_with_lit) | `.github/workflows/render-email-action.yml` | `@v3` |
 
@@ -53,8 +54,8 @@ snippets):
 | Form | Example | Behaviour |
 | --- | --- | --- |
 | Floating major | `…workflows@v3` | Tracks the moving `v3` tag |
-| Exact release | `…workflows@v3.0.0` | Stays on one release until bumped |
-| Digest + comment | `…workflows@<sha> # v3.0.0` | Immutable; bots move the SHA |
+| Exact release | `…workflows@v3.1.1` | Stays on one release until bumped |
+| Digest + comment | `…workflows@<sha> # v3.1.1` | Immutable; bots move the SHA |
 
 Notes:
 
@@ -71,7 +72,7 @@ This repository publishes:
 | Tag | Meaning |
 | --- | --- |
 | `v3.0.0`, `v3.1.0`, … | Immutable release tags (and matching GitHub Releases). |
-| `v3` | Floating major tag. After each `v3.x.y` release, `release.yml` moves `v3` to that commit. |
+| `v3` | Floating major tag. After each release PR merges, `tag-release.yml` moves `v3` to that commit (`release.yml` does the same for manually published releases). Currently points to `v3.1.1`. |
 | `v2`, `v2.7.1`, … | Previous major line; still available if you need the old defaults. |
 
 Choosing a pin:
@@ -217,7 +218,8 @@ auto-merge on major updates.
 
 **Where are release notes?**  
 [`CHANGELOG.md`](../CHANGELOG.md). New notes are assembled from
-[`.changelog/`](../.changelog/) fragments on release PRs.
+[`.changelog/`](../.changelog/) fragments on release PRs. Merging a release PR
+automatically publishes the tag and GitHub Release and moves the floating major tag.
 
 ## Removed: cascade-bumps + CASCADE_TOKEN
 

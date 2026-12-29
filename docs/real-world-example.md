@@ -45,36 +45,44 @@ strategy:
     include:
       - template: hackernoon
         script: render:hackernoon
-        input: src/scripts/hackernoon/render.ts
+        input: scripts/render.ts
         output: generated/hackernoon-email.html
       # ...14 more rows
 ```
-Each row names the template, the npm script that renders it, the script's source file (`input`) and the HTML file to write (`output`). `fail-fast: false` lets every row finish even if one fails.
+Each row names the template, the npm script that renders it, the shared CLI script `scripts/render.ts` (`input`) and the HTML file to write (`output`). Each npm script passes its own `--template`. `fail-fast: false` lets every row finish even if one fails.
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: LLazyEmail/email-template-workflows@v1
+- uses: LLazyEmail/email-template-workflows@v3
   with:
     working-directory: .
+    package-manager: npm
     input: ${{ matrix.input }}
     output: ${{ matrix.output }}
     build-script: ${{ matrix.script }}
     validate-script: ""
     artifact-directory: generated
     artifact-name: action-rendered-${{ matrix.template }}
+    product-name: emails
+    size-limit-kb: 102
     pr-comment: false
+    job-summary: true
 ```
 
 | Input | Why it is set this way |
 | --- | --- |
 | `working-directory: .` | `package.json` is at the repository root. The default (`generated`) would be wrong. |
+| `package-manager: npm` | Uses npm explicitly instead of auto-detection. |
 | `input` / `output` / `build-script` | Taken from the matrix row. The Action runs `npm run <script> -- --input <input> --output <output>`. |
 | `validate-script: ""` | The repository has no `validate-email` script, and validation runs by default. |
 | `artifact-directory: generated` | Where the HTML files are written. |
 | `artifact-name: action-rendered-<template>` | Unique per job. Matrix jobs sharing one name would collide. |
+| `product-name: emails` | Keeps the email-specific headings; the v3 default is `files`. |
+| `size-limit-kb: 102` | Enables the Gmail clipping warning; size warnings are off by default in v3. |
 | `pr-comment: false` | Fifteen jobs would otherwise overwrite the same pull request comment. |
+| `job-summary: true` | Writes the rendered files to the job summary (the default). |
 
 ## Notes
 
-- The workflow's own header comment says the scripts accept `--input` but still render their registered sample payload, and that `--output` decides where the file is written.
+- The workflow's own header comment says that `--output` is honored and that `--input` is a payload only when it is a `.json` file; otherwise the catalog sample (or campaign override) is used.
 - To get one pull request comment listing everything, use a single job with `templates:` or `command:` instead of a matrix. See `examples/script-mode-templates.yml` and `examples/command-mode.yml`.

@@ -24,5 +24,5 @@ branding:
 
 ## Release hygiene
 
-- Publish releases (the Releases section is empty today) and keep the floating `v1` tag moved to the latest `v1.x`.
+- Publish releases through the automated changelog-fragment flow: add a `.changelog/` fragment to each PR and merge the resulting release PR. `tag-release.yml` publishes the GitHub Release and moves the floating `v3` tag to the latest `v3.x` (current release: `v3.1.1`).
 - Mention `llms.txt` and `AGENTS.md` in the README so people and agents find them.

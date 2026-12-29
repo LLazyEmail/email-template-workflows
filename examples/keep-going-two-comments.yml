@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: LLazyEmail/email-template-workflows@v1
+      - uses: LLazyEmail/email-template-workflows@v3
         with:
           working-directory: .
           comment-key: marketing
@@ -32,7 +32,7 @@ jobs:
             marketing/launch.md:generated/marketing/launch.html
           artifact-directory: generated/marketing
 
-      - uses: LLazyEmail/email-template-workflows@v1
+      - uses: LLazyEmail/email-template-workflows@v3
         with:
           working-directory: .
           comment-key: transactional

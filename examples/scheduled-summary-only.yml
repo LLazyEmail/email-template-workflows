@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: LLazyEmail/email-template-workflows@v1
+      - uses: LLazyEmail/email-template-workflows@v3
         with:
           working-directory: .
           node-version-file: .nvmrc       # relative to the repository root

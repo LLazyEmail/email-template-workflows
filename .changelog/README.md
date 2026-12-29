@@ -58,9 +58,12 @@ they pass through untouched.
    entries into `CHANGELOG.md` and deletes the consumed files. The highest
    `semver:` among waiting entries wins. Existing hand-edited history in
    `CHANGELOG.md` is kept; new sections are appended above it.
-3. Merge that release PR, then publish a GitHub Release with tag
-   `vMAJOR.MINOR.PATCH`. Existing `.github/workflows/release.yml` moves the
-   floating major tag (`v1`, `v2`, …) — unchanged by this workflow.
+3. Merge that release PR. `.github/workflows/tag-release.yml` automatically
+   creates the annotated `vMAJOR.MINOR.PATCH` tag, publishes the GitHub Release
+   with the notes from `CHANGELOG.md`, and moves the floating major tag (`v3`).
+   No manual release is needed. `.github/workflows/release.yml` remains for
+   releases published manually or with a PAT, because releases created with
+   `GITHUB_TOKEN` do not trigger another workflow.
 
 ## Adding an entry (quick)
 
