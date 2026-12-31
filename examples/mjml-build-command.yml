@@ -1,5 +1,5 @@
 # Any CLI, no npm script needed: build-command runs once per template.
-# The paths arrive as $EMAIL_TEMPLATE_INPUT and $EMAIL_TEMPLATE_OUTPUT, so the
+# The paths arrive as $FILE_INPUT and $FILE_OUTPUT, so the
 # command never has to be string-substituted and paths with spaces are safe.
 # Works the same for Maizzle, pandoc, a Python script, and so on.
 name: Render MJML emails
@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: LLazyEmail/email-template-workflows@v1
+      - uses: LLazyEmail/email-template-workflows@v3
         with:
           working-directory: .
           templates: |
             emails/welcome.mjml:dist/welcome.html
             emails/invoice.mjml:dist/invoice.html
-          build-command: npx mjml "$EMAIL_TEMPLATE_INPUT" -o "$EMAIL_TEMPLATE_OUTPUT"
+          build-command: npx mjml "$FILE_INPUT" -o "$FILE_OUTPUT"
           validate-script: ""             # no validate-email script in this project
           artifact-directory: dist
           artifact-name: rendered-email
