@@ -62,8 +62,8 @@ Rules:
 
 Full format notes: [`.changelog/README.md`](.changelog/README.md). After entries
 merge to `main`, the Changelog release PR workflow proposes the version bump;
-publishing the GitHub Release still moves the floating major tag via
-`release.yml` (`v1`, `v2`, …).
+Merging that release PR triggers `tag-release.yml`, which automatically creates
+the tag, publishes the GitHub Release and moves the floating major tag (`v3`).
 
 ## License
 

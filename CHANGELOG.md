@@ -2,6 +2,12 @@
 
 All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 
+## [3.1.2] - 2026-12-31
+
+### Changed
+
+- Updated the AI agent guides, examples and consumer documentation to the current v3 Action and the automated changelog-fragment release flow.
+
 ## [3.1.1] - 2026-12-21
 
 ### Added
@@ -136,6 +142,7 @@ All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 ### Removed
 - `example-workflow.yml` at the repository root. It posted its own comment on top of the built-in one. Use `examples/` instead.
 
+[3.1.2]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/LLazyEmail/email-template-workflows/compare/v2.7.1...v3.0.0
