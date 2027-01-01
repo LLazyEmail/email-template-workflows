@@ -2,6 +2,13 @@
 
 All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 
+## [3.1.3] - 2027-01-01
+
+### Added
+
+- Added workflow contract tests for YAML, permissions, reusable workflow inputs and outputs, pinned actions, and composite action metadata.
+- Added an auto-rebase workflow that keeps open pull requests current with main using LLazyEmail/pr-rebase v1.0.0.
+
 ## [3.1.2] - 2026-12-31
 
 ### Changed
@@ -142,6 +149,7 @@ All notable changes to `LLazyEmail/email-template-workflows` are listed here.
 ### Removed
 - `example-workflow.yml` at the repository root. It posted its own comment on top of the built-in one. Use `examples/` instead.
 
+[3.1.3]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.2...v3.1.3
 [3.1.2]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/LLazyEmail/email-template-workflows/compare/v3.0.0...v3.1.0
